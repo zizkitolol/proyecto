@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FELIZ CUMPLEAÑOS</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Trebuchet MS", sans-serif;
+      }
+
+      body {
+        overflow: hidden;
+        color: white;
+        text-align: center;
+      }
+
+      /* 🎬 VIDEO FONDO */
+      #videoFondo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        z-index: -2;
+      }
+
+      /* 🌙 overlay */
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: -1;
+      }
+
+      /* 🎉 tarjeta */
+      .tarjeta {
+        position: relative;
+        top: 50vh;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.45);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(6px);
+        max-width: 520px;
+        margin: auto;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+        animation: aparecer 1.2s ease;
+      }
+
+      @keyframes aparecer {
+        from {
+          opacity: 0;
+          transform: translateY(-30%);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(-50%);
+        }
+      }
+
+      h1 {
+        font-size: 2.4rem;
+        margin-bottom: 15px;
+      }
+
+      p {
+        font-size: 1.15rem;
+        line-height: 1.6;
+      }
+
+      /* 🔘 botón */
+      button {
+        margin-top: 25px;
+        padding: 12px 28px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        background: #ff4fa3;
+        color: white;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: 0 0 15px rgba(255, 79, 163, 0.6);
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        background: #ff2f92;
+        box-shadow: 0 0 25px rgba(255, 79, 163, 0.9);
+      }
+
+      button:active {
+        transform: scale(0.95);
+      }
+
+      /* ✨ efecto pulso suave */
+      .pulse {
+        animation: pulso 2s infinite;
+      }
+
+      @keyframes pulso {
+        0% {
+          box-shadow: 0 0 10px rgba(255, 79, 163, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(255, 79, 163, 1);
+        }
+        100% {
+          box-shadow: 0 0 10px rgba(255, 79, 163, 0.5);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 🎬 VIDEO -->
+    <video autoplay muted loop id="videoFondo">
+      <source src="boa.mp4" type="video/mp4" />
+    </video>
+
+    <div class="overlay"></div>
+
+    <!-- 🎵 audio -->
+    <audio id="musica" loop>
+      <source src="Binks.mp3.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- 🎂 tarjeta -->
+    <div class="tarjeta">
+      <h1>Feliz cumpleaños 🎂</h1>
+
+      <p>
+        Aunque no hablemos tan seguido,<br />
+        quería desearte un día muy bonito<br />
+        y un año lleno de cosas buenas.<br /><br />
+
+        Espero que la vida te esté tratando bien<br />
+        y que este nuevo año venga<br />
+        con mucha felicidad para ti. 💫
+      </p>
+
+      <button onclick="toggleMusica()" id="btnMusica" class="pulse">
+        ▶️ ZARPAR
+      </button>
+    </div>
+
+    <!-- 🧠 script -->
+    <script>
+      const musica = document.getElementById("musica");
+      const btn = document.getElementById("btnMusica");
+
+      function toggleMusica() {
+        if (musica.paused) {
+          musica.play();
+          btn.textContent = "⏸️ Detener música";
+          btn.classList.remove("pulse");
+        } else {
+          musica.pause();
+          btn.textContent = "▶️ Reproducir música";
+          btn.classList.add("pulse");
+        }
+      }
+    </script>
+  </body>
+</html>
